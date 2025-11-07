@@ -1,0 +1,1 @@
+<h1>Thank you {{$name}} for Donating  ₱{{$amount}} !</h1>

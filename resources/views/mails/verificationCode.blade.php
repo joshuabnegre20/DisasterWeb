@@ -1,0 +1,1 @@
+Your Verification code is: <h1>{{$code}}</h1>

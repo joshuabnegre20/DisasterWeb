@@ -1,0 +1,1 @@
+You just logged in DISASTER AID : <h1 style="color: red">{{ $details ?? 'Not found' }}</h1>

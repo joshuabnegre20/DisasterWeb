@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import {router, useForm} from '@inertiajs/react';
 
-function Dashboard() {
+type FundsDonators = {
+id:number;donarorsID:number;to:string;for:string;payment_method:string;amount:number;from:string;description:string;created_at:string;
+}
+
+type GoodsDonators = {
+  address_to_pick:string;id:number;type:string; description:string; quantity:number; from:string; contact_info:string; to_department:string; for:string; landmark:string; status:'ready_for_pickup' | 'in_transit' | 'delivered'; created_at:string
+}
+
+function Dashboard({activeDonators, goodsDonators,fundsDonators , totalBoxes,totalFunds,totalStaffs,totalUsers}:{activeDonators:number,fundsDonators:FundsDonators[];goodsDonators:GoodsDonators[];totalFunds:number;totalBoxes:number;totalStaffs:number;totalUsers:number}) {
   const stats = {
     totalUsers: 1247,
     totalStaff: 89,
@@ -33,8 +41,8 @@ function Dashboard() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-gray-500 text-sm font-medium mb-2">Total Users</h3>
-              <p className="text-3xl font-bold text-gray-900">{stats.totalUsers.toLocaleString()}</p>
-              <p className="text-green-500 text-sm font-medium mt-1">+12% this month</p>
+              <p className="text-3xl font-bold text-gray-900">{totalUsers.toLocaleString()}</p>
+              
             </div>
             <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
               <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -49,8 +57,8 @@ function Dashboard() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-gray-500 text-sm font-medium mb-2">Staff Members</h3>
-              <p className="text-3xl font-bold text-gray-900">{stats.totalStaff}</p>
-              <p className="text-blue-500 text-sm font-medium mt-1">+3 new this week</p>
+              <p className="text-3xl font-bold text-gray-900">{totalStaffs}</p>
+              
             </div>
             <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
               <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,8 +73,8 @@ function Dashboard() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-gray-500 text-sm font-medium mb-2">Active Donations</h3>
-              <p className="text-3xl font-bold text-gray-900">{stats.activeDonations}</p>
-              <p className="text-purple-500 text-sm font-medium mt-1">+8 today</p>
+              <p className="text-3xl font-bold text-gray-900">{activeDonators}</p>
+              
             </div>
             <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
               <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -76,7 +84,7 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Pending Requests */}
+        {/* Pending Requests 
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
           <div className="flex items-center justify-between">
             <div>
@@ -90,15 +98,15 @@ function Dashboard() {
               </svg>
             </div>
           </div>
-        </div>
+        </div>*/}
 
         {/* Total Funds */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-gray-500 text-sm font-medium mb-2">Total Funds</h3>
-              <p className="text-3xl font-bold text-gray-900">${stats.totalFunds.toLocaleString()}</p>
-              <p className="text-green-500 text-sm font-medium mt-1">+$15,000 this week</p>
+              <p className="text-3xl font-bold text-gray-900">${totalFunds.toLocaleString()}</p>
+              
             </div>
             <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
               <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,10 +118,10 @@ function Dashboard() {
 
         {/* Storage Capacity */}
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between"> 
             <div>
-              <h3 className="text-gray-500 text-sm font-medium mb-2">Storage Capacity</h3>
-              <p className="text-3xl font-bold text-gray-900">{stats.storageCapacity}%</p>
+              <h3 className="text-gray-500 text-sm font-medium mb-2">Total Boxes from Storage</h3>
+              <p className="text-3xl font-bold text-gray-900">{totalBoxes}</p>
               <p className="text-red-500 text-sm font-medium mt-1">Almost full</p>
             </div>
             <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
@@ -128,9 +136,9 @@ function Dashboard() {
       {/* Recent Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Activity</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Goods Donation</h2>
           <div className="space-y-4">
-            {recentActivity.map((activity) => (
+            {goodsDonators.reverse().slice(goodsDonators.length-5,goodsDonators.length ).map((activity) => (
               <div key={activity.id} className="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
@@ -139,20 +147,47 @@ function Dashboard() {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">{activity.user}</p>
-                    <p className="text-gray-500 text-sm">{activity.action} • {activity.time}</p>
+                    <p className="font-medium text-gray-900">{activity.from}</p>
+                   
                   </div>
                 </div>
                 <span className="text-sm text-gray-600">
-                  {activity.amount || activity.type || activity.role || activity.location}
+                  {activity.type }
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+            {/*Recent Funds Donations */}
+         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Recent Funds Donation</h2>
+          <div className="space-y-4">
+            {fundsDonators.slice(fundsDonators.length-5,fundsDonators.length).reverse().map((activity) => (
+              <div key={activity.id} className="flex items-center justify-between p-3 border border-gray-100 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                    <svg className="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="font-medium text-gray-900">{activity.from}</p>
+                  
+                  </div>
+                </div>
+                <span className="text-sm text-gray-600">
+                  {activity.amount }
                 </span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Quick Actions */}
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+
+        
+
+        {/* Quick Actions
+          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
           <div className="space-y-3">
             <button className="w-full text-left p-4 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors">
@@ -183,6 +218,9 @@ function Dashboard() {
             </button>
           </div>
         </div>
+        */}
+        
+      
       </div>
     </div>
   );
@@ -201,7 +239,7 @@ function UserList({ donors }: { donors: Donors[] }) {
   const toggleUserStatus = (userId: number) => {
     setUsers(users.map(user =>
       user.id === userId
-        ? { ...user, status: user.status === 'Active' ? 'Inactive' : 'Active' }
+        ? { ...user, status: user.status === 'Active' ? 'Offline' : 'Active' }
         : user
     ));
   };
@@ -243,22 +281,12 @@ function UserList({ donors }: { donors: Donors[] }) {
             <input
               type="text"
               placeholder="Search donors by name, email, or role..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-            <option value="">All Roles</option>
-            <option value="donor">Donor</option>
-            <option value="volunteer">Volunteer</option>
-            <option value="administrator">Administrator</option>
-          </select>
-          <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-            <option value="">All Status</option>
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-          </select>
+       
         </div>
       </div>
 
@@ -272,7 +300,8 @@ function UserList({ donors }: { donors: Donors[] }) {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Join Date</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Donations</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Goods Donated</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">funds Donated</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
@@ -311,8 +340,11 @@ function UserList({ donors }: { donors: Donors[] }) {
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                     {formatDate(user.created_at)}
                   </td>
+                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    {user.totalBoxesDonated} {user.totalBoxesDonated > 1 ? 'boxes 📦📦📦' : user.totalBoxesDonated == 0  ?' ' : 'box 📦' } 
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {getDonationsCount(user.id)}
+                    ₱{user.funds_donated}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
                     <button className="text-blue-600 hover:text-blue-900">Edit</button>
@@ -340,26 +372,61 @@ function UserList({ donors }: { donors: Donors[] }) {
 function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
   const [staffs, setStaffs] = useState(initialStaffs);
   const [showAddStaff, setShowAddStaff] = useState(false);
-  const [newStaff, setNewStaff] = useState({
+  const [editingStaff, setEditingStaff] = useState<Staffs | null>(null);
+  const [showEditModal, setShowEditModal] = useState(false);
+
+  const { data, setData, post, processing } = useForm({
     name: '',
     email: '',
     role: '',
-    department: '',
-    status: 'Active'
+    department: ''
   });
-
-  const {data,setData,post} = useForm({
-    name: '',
-    email: '',
-    role: ''
-  })
 
   const handleAddStaff = (e: React.FormEvent) => {
     e.preventDefault();
-   
-   post('/addStaff')
-    
-    setShowAddStaff(false);
+    post('/addStaff', {
+      onSuccess: () => {
+        setShowAddStaff(false);
+        // Reset form
+        setData({
+          name: '',
+          email: '',
+          role: '',
+          department: ''
+        });
+      }
+    });
+  };
+
+  const handleEditStaff = (staff: Staffs) => {
+    setEditingStaff(staff);
+    // Pre-fill the form with staff data
+    setData({
+      name: staff.name || '',
+      email: staff.email || '',
+      role: staff.role || '',
+      department: staff.department || ''
+    });
+    setShowEditModal(true);
+  };
+
+  const handleUpdateStaff = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingStaff) return;
+
+    post(`/updateStaff/${editingStaff.id}`, {
+      onSuccess: () => {
+        setShowEditModal(false);
+        setEditingStaff(null);
+        // Reset form
+        setData({
+          name: '',
+          email: '',
+          role: '',
+          department: ''
+        });
+      }
+    });
   };
 
   const formatDate = (dateString: string) => {
@@ -368,18 +435,6 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
       month: 'short',
       day: 'numeric'
     });
-  };
-
-  // Get department from role (you might want to add department to your Staffs type)
-  const getDepartmentFromRole = (role: string) => {
-    const departmentMap: { [key: string]: string } = {
-      'Medical Director': 'Medical',
-      'Logistics Manager': 'Operations',
-      'IT Specialist': 'Technology',
-      'Volunteer Coordinator': 'Human Resources',
-      'Field Operations': 'Operations'
-    };
-    return departmentMap[role] || 'General';
   };
 
   return (
@@ -407,7 +462,7 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
                   required
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-black"
                   value={data.name}
-                  onChange={(e) => setData('name', e.target.value )}
+                  onChange={(e) => setData('name', e.target.value)}
                 />
               </div>
               <div>
@@ -417,7 +472,7 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
                   required
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-black"
                   value={data.email}
-                  onChange={(e) => setData('email', e.target.value )}
+                  onChange={(e) => setData('email', e.target.value)}
                 />
               </div>
               <div>
@@ -426,14 +481,30 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
                   required
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-black"
                   value={data.role}
-                  onChange={(e) => setData( 'role', e.target.value )}
+                  onChange={(e) => setData('role', e.target.value)}
                 >
                   <option value="">Select Role</option>
-                  <option value="Medical Director">Medical Director</option>
                   <option value="Logistics Manager">Logistics Manager</option>
                   <option value="IT Specialist">IT Specialist</option>
                   <option value="Delivery Boy">Delivery Boy</option>
-                  
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                <select
+                  required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-black"
+                  value={data.department}
+                  onChange={(e) => setData('department', e.target.value)}
+                >
+                  <option value="">Select Department</option>
+                  <option value="Department Of Buang">Department Of Buang</option>
+                  <option value="Department Of Pogi">Department Of Pogi</option>
+                  <option value="Department Of Handsome">Department Of Handsome</option>
+                  <option value="Department Of Gwapo">Department Of Gwapo</option>
+                  <option value="Department Of Luzon">Department Of Luzon</option>
+                  <option value="Department Of Visayas">Department Of Visayas</option>
+                  <option value="Department Of Mindanao">Department Of Mindanao</option>
                 </select>
               </div>
               
@@ -442,14 +513,100 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
                   type="button"
                   onClick={() => setShowAddStaff(false)}
                   className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                  disabled={processing}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700"
+                  className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-400"
+                  disabled={processing}
                 >
-                  Add Staff
+                  {processing ? 'Adding...' : 'Add Staff'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Staff Modal */}
+      {showEditModal && editingStaff && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-xl p-6 w-full max-w-md">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">Edit Staff Member</h2>
+            <form onSubmit={handleUpdateStaff} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                <input
+                  type="text"
+                  required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                  value={data.name}
+                  onChange={(e) => setData('name', e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input
+                  type="email"
+                  required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                  value={data.email}
+                  onChange={(e) => setData('email', e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                <select
+                  required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                  value={data.role}
+                  onChange={(e) => setData('role', e.target.value)}
+                >
+                  <option value="">Select Role</option>
+                  <option value="Logistics Manager">Logistics Manager</option>
+                  <option value="IT Specialist">IT Specialist</option>
+                  <option value="Delivery Boy">Delivery Boy</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                <select
+                  required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                  value={data.department}
+                  onChange={(e) => setData('department', e.target.value)}
+                >
+                  <option value="">Select Department</option>
+                  <option value="Department Of Buang">Department Of Buang</option>
+                  <option value="Department Of Pogi">Department Of Pogi</option>
+                  <option value="Department Of Handsome">Department Of Handsome</option>
+                  <option value="Department Of Gwapo">Department Of Gwapo</option>
+                  <option value="Department Of Luzon">Department Of Luzon</option>
+                  <option value="Department Of Visayas">Department Of Visayas</option>
+                  <option value="Department Of Mindanao">Department Of Mindanao</option>
+                </select>
+              </div>
+              
+              <div className="flex space-x-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowEditModal(false);
+                    setEditingStaff(null);
+                  }}
+                  className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                  disabled={processing}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400"
+                  disabled={processing}
+                >
+                  {processing ? 'Updating...' : 'Update Staff'}
                 </button>
               </div>
             </form>
@@ -464,24 +621,24 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
             <div className="flex items-center space-x-4 mb-4">
               <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
                 <span className="text-lg font-semibold text-green-600">
-                  {staff.name.split(' ').map(n => n[0]).join('')}
+                  {staff.name?.split(' ').map(n => n[0]).join('') || 'SU'}
                 </span>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">{staff.name}</h3>
-                <p className="text-sm text-gray-500">{staff.email}</p>
+                <h3 className="text-lg font-semibold text-gray-900">{staff.name || 'Unknown Name'}</h3>
+                <p className="text-sm text-gray-500">{staff.email || 'No email'}</p>
               </div>
             </div>
             
             <div className="space-y-2">
               <div className="flex justify-between">
                 <span className="text-sm text-gray-600">Role:</span>
-                <span className="text-sm font-medium text-gray-900">{staff.role}</span>
+                <span className="text-sm font-medium text-gray-900">{staff.role || 'No role'}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-sm text-gray-600">Department:</span>
                 <span className="text-sm font-medium text-gray-900">
-                  {getDepartmentFromRole(staff.role)}
+                  {staff.department || 'No department'}
                 </span>
               </div>
               <div className="flex justify-between">
@@ -491,7 +648,7 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
                   staff.status === 'On Leave' ? 'bg-yellow-100 text-yellow-800' : 
                   'bg-red-100 text-red-800'
                 }`}>
-                  {staff.status}
+                  {staff.status || 'Unknown'}
                 </span>
               </div>
               <div className="flex justify-between">
@@ -501,12 +658,13 @@ function StaffsList({ staffs: initialStaffs }: { staffs: Staffs[] }) {
             </div>
 
             <div className="mt-4 flex space-x-2">
-              <button className="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors">
+              <button 
+                onClick={() => handleEditStaff(staff)}
+                className="flex-1 px-3 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+              >
                 Edit
               </button>
-              <button className="flex-1 px-3 py-2 bg-gray-100 text-gray-700 text-sm rounded-lg hover:bg-gray-200 transition-colors">
-                Profile
-              </button>
+             
             </div>
           </div>
         ))}
@@ -522,14 +680,15 @@ type Staffs = {
   status: string;
   role: string;
   created_at: string;
+  department: string
 
 }
 type Donors = {
-id:number; name:string; email:string; status: string; role:string; created_at:string
+id:number; name:string; email:string; status: string; role:string; created_at:string;funds_donated:number;totalBoxesDonated:number;
 }
 
 
-export default function AdminTab( {name, donors, staffs}: {name:string; donors:Donors[]; staffs:Staffs[]} ) {
+export default function AdminTab( {activeDonators,fundsDonators,goodsDonators,totalFunds,totalBoxes, totalStaffs, totalUsers,name, donors, staffs}: {activeDonators:number,fundsDonators:FundsDonators[];goodsDonators:GoodsDonators[];totalFunds:number;totalBoxes:number;totalStaffs:number;totalUsers:number;name:string; donors:Donors[]; staffs:Staffs[]} ) {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'users' | 'staff'>('dashboard');
 
   return (
@@ -575,7 +734,7 @@ export default function AdminTab( {name, donors, staffs}: {name:string; donors:D
 
       {/* Main Content */}
       <div>
-        {activeTab === 'dashboard' && <Dashboard />}
+        {activeTab === 'dashboard' && <Dashboard activeDonators ={activeDonators} fundsDonators={fundsDonators} goodsDonators={goodsDonators} totalBoxes={totalBoxes} totalFunds={totalFunds} totalStaffs={totalStaffs} totalUsers={totalUsers} />}
         {activeTab === 'users' && <UserList donors={donors} />}
         {activeTab === 'staff' && <StaffsList staffs={staffs} />}
       </div>

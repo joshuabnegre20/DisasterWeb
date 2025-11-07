@@ -1,0 +1,1 @@
+<h1>Account created succesfully {{$email}}</h1>
